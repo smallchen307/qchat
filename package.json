@@ -1,0 +1,28 @@
+{
+  "name": "qchat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QChat (錢聊) — 個人財務 OS，ChatGPT 唯一入口的遠端 MCP 伺服器",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply qchat --local",
+    "db:migrate:remote": "wrangler d1 migrations apply qchat --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/**/*.test.js",
+    "smoke": "node scripts/smoke-test.mjs"
+  },
+  "keywords": ["mcp", "finance", "expense-tracker", "chatgpt"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.175.0"
+  }
+}
